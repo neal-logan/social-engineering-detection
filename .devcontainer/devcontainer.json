@@ -1,0 +1,27 @@
+{
+	"name": "social-engineering-detection",
+	"image": "mcr.microsoft.com/devcontainers/python:3.13",
+	"containerEnv": {
+		// Keep the venv out of the workspace so it can't clash with a host .venv
+		"UV_PROJECT_ENVIRONMENT": "/home/vscode/.venv"
+	},
+	// Entries run in parallel. Jupyter and ipykernel come from pyproject.toml via uv sync.
+	"postCreateCommand": {
+		"python": "pipx install uv && uv sync --locked",
+		// Windows checkouts have CRLF files; without this git shows them all as modified
+		"git": "sudo git config --system core.autocrlf input",
+		"claude-code": "curl -fsSL https://claude.ai/install.sh | bash",
+		"codex": "curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh",
+		"antigravity": "curl -fsSL https://antigravity.google/cli/install.sh | bash"
+	},
+	// Gradio demo
+	"forwardPorts": [7860],
+	"customizations": {
+		"vscode": {
+			"extensions": ["ms-python.python", "ms-toolsai.jupyter"],
+			"settings": {
+				"python.defaultInterpreterPath": "/home/vscode/.venv/bin/python"
+			}
+		}
+	}
+}
