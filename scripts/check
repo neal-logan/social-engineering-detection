@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# The checks CI runs. Run before pushing.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+uv run --locked ruff check
+(cd analysis && uv run --locked python -m analysis.selftest)
