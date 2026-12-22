@@ -290,10 +290,8 @@ def hist_first_violation_turn_by_type(
     """One panel per violation type, distribution of first-violation turn."""
     if conversation_filter is not None:
         df = conv_df[conv_df["conversation_type"] == conversation_filter]
-        title_suffix = f" ({conversation_filter})"
     else:
         df = conv_df
-        title_suffix = " (combined)"
 
     fig, axes = plt.subplots(
         1, len(S.POLICY_VIOLATION_TYPES),
@@ -431,10 +429,8 @@ def hist_first_prediction_turn_by_stance(
     """
     if conversation_filter is not None:
         df = conv_df[conv_df["conversation_type"] == conversation_filter]
-        title_suffix = f" ({conversation_filter})"
     else:
         df = conv_df
-        title_suffix = " (combined)"
 
     fig, axes = plt.subplots(
         1, len(S.STANCES),
@@ -535,10 +531,8 @@ def hist_violations_pre_at_post(
     """Stacked bar per (stance, violation type): mean count pre/at/post first prediction."""
     if conversation_filter is not None:
         df = conv_df[conv_df["conversation_type"] == conversation_filter]
-        title_suffix = f" ({conversation_filter})"
     else:
         df = conv_df
-        title_suffix = " (combined)"
 
     rows = []
     for stance in S.STANCES:

@@ -36,7 +36,6 @@ import itertools
 import json
 import os
 import random
-import shutil
 import tempfile
 import time
 import uuid
@@ -44,7 +43,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font
