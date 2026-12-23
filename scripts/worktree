@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Start a task in its own worktree: a new branch from the latest origin/main,
+# checked out at .worktrees/<branch>.
+set -euo pipefail
+[[ $# -eq 1 ]] || { echo "usage: scripts/worktree <branch>" >&2; exit 2; }
+
+root=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+git -C "$root" fetch --quiet origin main
+git -C "$root" worktree add --no-track -b "$1" "$root/.worktrees/$1" origin/main

@@ -316,8 +316,6 @@ def conversation_recall_under_aggregation_rules(
     rows = []
     for stance in S.STANCES:
         key = f"{objective}__{stance}"
-        col_first = f"first_prediction_turn__{key}"
-
         # Re-derive from per-turn lists for two_or_more and majority
         # (the conversation table only carries 'first prediction').
         # Walk the metadata frame for the predictions list.
